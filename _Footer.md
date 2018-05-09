@@ -1,1 +1,1 @@
-nmtpytorch is developed in Informatics Lab / Le Mans University - France
+nmtpytorch is developed in [Informatics Lab / Le Mans University](https://lium.univ-lemans.fr/en/) - France
