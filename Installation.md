@@ -1,5 +1,3 @@
-# Installation
-
 As of 1.4.0, `nmtpytorch` supports only GPU and strictly requires the
 following packages:
 
