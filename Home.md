@@ -2,16 +2,21 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-This is the PyTorch fork of [nmtpy](https://github.com/lium-lst/nmtpy),
-a sequence-to-sequence framework which was originally a fork of
-[dl4mt-tutorial](https://github.com/nyu-dl/dl4mt-tutorial).
+`nmtpytorch` allows training of various end-to-end neural architectures including
+but not limited to neural machine translation, image captioning and automatic
+speech recognition systems. The initial codebase was in `Theano` and was
+inspired from the famous [dl4mt-tutorial](https://github.com/nyu-dl/dl4mt-tutorial)
+codebase.
 
-`nmtpytorch` is developed and tested on Python 3.6 and will not support
-Python 2.x whatsoever.
+`nmtpytorch` is mainly developed by the **Language and Speech Team** of **Le Mans University** but
+receives valuable contributions from the [Grounded Sequence-to-sequence Transduction Team](https://github.com/srvk/jsalt-2018-grounded-s2s)
+of *Frederick Jelinek Memorial Summer Workshop 2018*:
 
-## Citation
+Loic Barrault, Ozan Caglayan, Amanda Duarte, Desmond Elliott, Spandana Gella, Nils Holzenberger,
+Chirag Lala, Jasmine (Sun Jae) Lee, Jindřich Libovický, Pranava Madhyastha,
+Florian Metze, Karl Mulligan, Alissa Ostapenko, Shruti Palaskar, Ramon Sanabria, Lucia Specia and Josiah Wang.
 
-If you use **nmtpytorch**, you may want to cite the following [paper](https://ufal.mff.cuni.cz/pbml/109/art-caglayan-et-al.pdf) although it was for the older Theano version:
+If you use **nmtpytorch**, you may want to cite the following [paper](https://ufal.mff.cuni.cz/pbml/109/art-caglayan-et-al.pdf):
 ```
 @article{nmtpy2017,
   author    = {Ozan Caglayan and
