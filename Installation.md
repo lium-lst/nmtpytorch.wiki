@@ -1,48 +1,45 @@
-As of 1.4.0, `nmtpytorch` supports only GPU and strictly requires the
-following packages:
+`nmtpytorch` currently requires `python>=3.6`, `torch==0.3.1` and a GPU to work.
+We are not planning to support Python 2.x but it will be updated to work with the
+newer versions of `torch` and also on CPU.
 
-  - Python 3.6
-  - Torch 0.3.1
-  - A working Java Runtime Environment (i.e. `java` in `$PATH`) for METEOR.
+### pip
 
+You can install `nmtpytorch` from `PyPI` using `pip` (or `pip3` depending on your
+operating system and environment):
 
-We directly carry METEOR v1.5, `multi-bleu.perl` and COCO
-evaluation tools `cocoeval` within the source tree. Moreover, we ship
-[subword-nmt](https://github.com/rsennrich/subword-nmt) and
-METEOR paraphrase files as GIT submodules in order to track their updates when
-necessary. Since paraphrase files are large, cloning the repository may take
-some time.
+```
+$ pip install nmtpytorch
+```
 
-## Anaconda Python (Recommended)
+This will automatically fetch and install the dependencies as well. For the `torch`
+dependency it will specifically install the `torch 0.3.1` package from `PyPI` that
+ships `CUDA 8.0` within. If instead you want to use a newer version of `CUDA`,
+you can uninstall the `torch` package manually afterwards and install another `0.3.1`
+package from [here](https://pytorch.org/get-started/previous-versions/).
 
-Replace below `<VER>` with 8, 9.0 or 9.1 depending on your nVidia driver version:
+### conda
+
+We provide an `environment.yml` file in the repository that you can use to create
+a ready-to-use anaconda environment for `nmtpytorch`:
 
 ```
 $ conda update --all
-$ git clone --recursive https://github.com/lium-lst/nmtpytorch.git
-$ conda env create -f nmtpytorch/environment-cuda<VER>.yml
+$ git clone https://github.com/lium-lst/nmtpytorch.git
+$ conda env create -f nmtpytorch/environment.yml
 ```
 
-This should create a `conda` environment called `nmtpy` with all of the
-dependencies installed inside.
+Unlike the `pip` method, this environment explicitly installs the `CUDA 9.0`
+version of `torch 0.3.1` and enables editable mode similar to the development
+mode explained below.
 
-## Virtualenv
+### Development Mode
 
-```
-$ python3.6 -m venv nmtpyvenv
-$ cd nmtpyvenv
-$ source bin/activate
-(nmtpyvenv) $ git clone --recursive https://github.com/lium-lst/nmtpytorch.git src/
-(nmtpyvenv) $ pip install -e src/
-```
+For continuous development and testing, it is sufficient to run `python setup.py develop`
+in the root folder of your GIT checkout. From now on, all modifications to the source
+tree are directly taken into account without requiring reinstallation.
 
-NOTE: This will bring CUDA8 version of `torch` since it's the default package in `PyPI`.
-If you want CUDA9 or CUDA9.1 instead, install `torch` first inside the virtual environment
-and then call `pip install -e src/`.
+### METEOR Installation
 
-## Modifying the Code Tree
-
-Both methods install `nmtpytorch` in the so-called **editable** mode. This
-means that the Python interpreter will see the changes that you'll made inside the cloned folder.
-This has the advantage of avoiding reinstallations once you modify some model,
-add new features or add a new model.
+After the above installation steps, you finally need to run `nmtpy-install-extra`
+in order to fetch and store METEOR related files in your `${HOME}/.nmtpy` folder.
+This step is only required once.
